@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: #0a0a0f;
+    color: #e0e0ef;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-800 border border-ink-600 rounded-2xl p-6;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-ink-600 hover:bg-ink-700 cursor-pointer;
+  }
+  .btn-primary {
+    @apply bg-volt-500 text-ink-950 font-semibold px-5 py-2.5 rounded-xl 
+           hover:bg-volt-400 transition-all duration-150 font-display text-sm
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply border border-ink-600 text-mist-300 px-4 py-2 rounded-xl 
+           hover:border-mist-400 hover:text-white transition-all duration-150 text-sm;
+  }
+  .input {
+    @apply bg-ink-700 border border-ink-600 text-white placeholder-mist-400 
+           rounded-xl px-4 py-3 w-full focus:outline-none focus:border-volt-500 
+           transition-colors duration-150 text-sm;
+  }
+  .textarea {
+    @apply input resize-none;
+  }
+  .label {
+    @apply text-xs font-medium text-mist-400 uppercase tracking-wider mb-1.5 block;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .badge-volt { @apply badge bg-volt-500/10 text-volt-400 border border-volt-500/20; }
+  .badge-blue { @apply badge bg-blue-500/10 text-blue-400 border border-blue-500/20; }
+  .badge-red { @apply badge bg-red-500/10 text-red-400 border border-red-500/20; }
+  .badge-mist { @apply badge bg-mist-400/10 text-mist-300 border border-mist-400/20; }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-mist-400 text-sm
+           hover:bg-ink-700 hover:text-white transition-all duration-150 cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply bg-volt-500/10 text-volt-400 border border-volt-500/20;
+  }
+  
+  .section-title {
+    @apply font-display text-2xl font-bold text-white;
+  }
+  .section-subtitle {
+    @apply text-mist-400 text-sm mt-1;
+  }
+  
+  .stat-card {
+    @apply card flex items-center gap-4;
+  }
+  
+  .loading-dot {
+    @apply w-2 h-2 bg-volt-500 rounded-full animate-bounce;
+  }
+  
+  .content-box {
+    @apply bg-ink-900 border border-ink-700 rounded-xl p-4 text-sm text-mist-200 leading-relaxed;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111118; }
+::-webkit-scrollbar-thumb { background: #2e2e45; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3e3e58; }
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
